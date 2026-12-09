@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Electrical &amp; Power MIS — Solar</title><link href="style.css" rel="stylesheet"/></head><body data-page="solar"><aside class="sidebar">
+<div class="menu-title">MIS MENU</div>
+<a class="menu-item" data-nav="dashboard" href="index.html">🏠 Dashboard</a>
+<a class="menu-item" data-nav="main-meter" href="main-meter.html">⚡ Main Meter</a>
+<a class="menu-item" data-nav="solar" href="solar.html">☀️ Solar</a>
+<a class="menu-item" data-nav="dg-power-failure" href="dg-power-failure.html">🔌 DG &amp; Power Failure</a>
+<a class="menu-item" data-nav="settings" href="settings.html">⚙️ Settings</a>
+</aside><main class="main-content"><section id="solarPage" style="display:none;">
+<div class="page-title">
+<div>
+<h2>☀️ Solar Management</h2>
+<p>Solar generation and daily readings</p>
+</div>
+</div>
+<!-- Solar Sections -->
+<div class="solar-tabs">
+<button class="solar-tab active" onclick="showSolarSection('lrpc', this)">
+            LRPC
+        </button>
+<button class="solar-tab" onclick="showSolarSection('gyan', this)">
+            Gyan Shankar
+        </button>
+<button class="solar-tab" onclick="showSolarSection('candy', this)">
+            Candy
+        </button>
+</div>
+<!-- LRPC Excel Upload -->
+<div class="solar-form">
+<label>LRPC Excel File
+        <input accept=".xlsx,.xls" id="lrpcExcel" type="file"/>
+</label>
+<button onclick="uploadSolarExcel('lrpc')">
+        Upload LRPC Excel
+    </button>
+</div>
+<!-- Gyan Shankar Excel Upload -->
+<div class="solar-form">
+<label>Gyan Shankar Excel File
+        <input accept=".xlsx,.xls" id="gyanExcel" type="file"/>
+</label>
+<button onclick="uploadSolarExcel('gyan')">
+        Upload Gyan Shankar Excel
+    </button>
+</div>
+<!-- Candy Excel Upload -->
+<div class="solar-form">
+<label>Candy Excel File
+        <input accept=".xlsx,.xls" id="candyExcel" type="file"/>
+</label>
+<button onclick="uploadSolarExcel('candy')">
+        Upload Candy Excel
+    </button>
+</div>
+<!-- LRPC -->
+<div class="solar-section" id="lrpcSection">
+<h3>LRPC Reading</h3>
+<div class="solar-form">
+<label>Date
+                <input id="lrpcDate" type="date"/>
+</label>
+<label>Solar Reading (kWh)
+                <input id="lrpcReading" placeholder="Enter reading" step="0.001" type="number"/>
+</label>
+<button onclick="addSolarReading('lrpc')">
+                + Add Reading
+            </button>
+</div>
+<div class="table-container">
+<table>
+<thead>
+<tr><th>Date</th><th>Reading (kWh)</th>
+<th>Action</th></tr>
+</thead>
+<tbody id="lrpcTable"></tbody>
+</table>
+</div>
+</div>
+<!-- Gyan Shankar -->
+<div class="solar-section" id="gyanSection" style="display:none;">
+<h3>Gyan Shankar Reading</h3>
+<div class="solar-form">
+<label>Date
+                <input id="gyanDate" type="date"/>
+</label>
+<label>Solar Reading (kWh)
+                <input id="gyanReading" placeholder="Enter reading" step="0.001" type="number"/>
+</label>
+<button onclick="addSolarReading('gyan')">
+                + Add Reading
+            </button>
+</div>
+<div class="table-container">
+<table>
+<thead>
+<tr><th>Date</th><th>Reading (kWh)</th>
+<th>Action</th></tr>
+</thead>
+<tbody id="gyanTable"></tbody>
+</table>
+</div>
+</div>
+<!-- Candy -->
+<div class="solar-section" id="candySection" style="display:none;">
+<h3>Candy Reading</h3>
+<div class="solar-form">
+<label>Date
+                <input id="candyDate" type="date"/>
+</label>
+<label>Solar Reading (kWh)
+                <input id="candyReading" placeholder="Enter reading" step="0.001" type="number"/>
+</label>
+<button onclick="addSolarReading('candy')">
+                + Add Reading
+            </button>
+</div>
+<div class="table-container">
+<table>
+<thead>
+<tr><th>Date</th><th>Reading (kWh)</th>
+<th>Action</th></tr>
+</thead>
+<tbody id="candyTable"></tbody>
+</table>
+</div>
+</div>
+</section></main><script src="https://cdn.jsdelivr.net/npm/chart.js"></script><script src="script.js"></script></body></html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Electrical &amp; Power MIS — Settings</title><link href="style.css" rel="stylesheet"/></head><body data-page="settings"><aside class="sidebar">
+<div class="menu-title">MIS MENU</div>
+<a class="menu-item" data-nav="dashboard" href="index.html">🏠 Dashboard</a>
+<a class="menu-item" data-nav="main-meter" href="main-meter.html">⚡ Main Meter</a>
+<a class="menu-item" data-nav="solar" href="solar.html">☀️ Solar</a>
+<a class="menu-item" data-nav="dg-power-failure" href="dg-power-failure.html">🔌 DG &amp; Power Failure</a>
+<a class="menu-item" data-nav="settings" href="settings.html">⚙️ Settings</a>
+</aside><main class="main-content">
+<section class="app-page" id="settingsPage">
+<div class="page-title"><div><h2>⚙️ Settings</h2><p>Centralized preferences for all five MIS pages</p></div></div>
+<div class="settings-layout">
+<nav aria-label="Settings categories" class="settings-tabs">
+<button class="settings-tab active" data-settings-tab="general">General</button>
+<button class="settings-tab" data-settings-tab="dashboard">Dashboard</button>
+<button class="settings-tab" data-settings-tab="solar">Solar</button>
+<button class="settings-tab" data-settings-tab="dg">DG &amp; Power Failure</button>
+<button class="settings-tab" data-settings-tab="analysis">Combined Analysis</button>
+<button class="settings-tab" data-settings-tab="data">Data Management</button>
+</nav>
+<div class="settings-content">
+<section class="settings-panel active" data-settings-panel="general"><h3>General Settings</h3><div class="settings-grid">
+<label>Dashboard Name<input data-setting="general.dashboardName" type="text" value="Electrical &amp; Power MIS"/></label>
+<label>Organization Name<input data-setting="general.organization" placeholder="Enter organization" type="text"/></label>
+<label>Date Format<select data-setting="general.dateFormat"><option value="DD-MM-YYYY">DD-MM-YYYY</option><option value="YYYY-MM-DD">YYYY-MM-DD</option><option value="MM-DD-YYYY">MM-DD-YYYY</option></select></label>
+<label>Time Format<select data-setting="general.timeFormat"><option value="24h">24-hour</option><option value="12h">12-hour</option></select></label>
+<label>Default Date Filter<select data-setting="general.defaultDateFilter"><option>All Available Data</option><option>Current Year</option><option>Current Month</option></select></label>
+<label>Landing Page<select data-setting="general.landingPage"><option value="dashboard">Dashboard</option><option value="main-meter">Main Meter</option><option value="solar">Solar</option><option value="dg-power-failure">DG &amp; Power Failure</option></select></label>
+<label>Energy Unit<select data-setting="general.energyUnit"><option>kWh</option><option>kVAh</option><option>MWh</option></select></label>
+<label>Number Decimals<input data-setting="general.decimals" max="6" min="0" type="number" value="2"/></label>
+</div></section>
+<section class="settings-panel" data-settings-panel="dashboard"><h3>Dashboard Settings</h3><div class="settings-grid">
+<label>Meter Names<input data-setting="dashboard.meterNames" type="text" value="Main Meter, Check Meter"/></label>
+<label>Default Chart Type<select data-setting="dashboard.chartType"><option>Bar</option><option>Line</option></select></label>
+<label>Default Chart<select data-setting="dashboard.defaultChart"><option>Main Meter vs Check Meter</option><option>Month-wise Consumption Distribution</option></select></label>
+<label>Default Filters<select data-setting="dashboard.defaultFilters"><option>Selected Year</option><option>All Available Data</option></select></label>
+<label class="setting-check"><input checked="" data-setting="dashboard.showCards" type="checkbox"/> Show summary cards</label>
+<label class="setting-check"><input checked="" data-setting="dashboard.showPowerFactor" type="checkbox"/> Show Power Factor</label>
+<label class="setting-check"><input checked="" data-setting="dashboard.showKvaMd" type="checkbox"/> Show KVA Maximum Demand</label>
+<label>Table Columns / Order<input data-setting="dashboard.tableColumns" type="text" value="Date, Time, Meter, KWH, KVAH, KVA MD, Actual KWH, Actual KVAH, PF"/></label>
+</div></section>
+<section class="settings-panel" data-settings-panel="solar"><h3>Solar Settings</h3><div class="settings-grid">
+<label>Solar Sites<input data-setting="solar.sites" type="text" value="LRPC, Gyan Shankar, Candy"/></label>
+<label>Excel Sheet / Column Mapping<textarea data-setting="solar.mapping" placeholder="Configure sheet names and column mapping" rows="3"></textarea></label>
+<label>Candy Feeders<input data-setting="solar.candyFeeders" type="text" value="Feeder 1, Feeder 2, Feeder 3, Feeder 4"/></label>
+<label>Report Columns<input data-setting="solar.reportColumns" placeholder="Choose report columns" type="text"/></label>
+<label class="setting-check"><input checked="" data-setting="solar.dailyCharts" type="checkbox"/> Daily charts</label>
+<label class="setting-check"><input checked="" data-setting="solar.monthlyCharts" type="checkbox"/> Monthly charts</label>
+<label class="setting-check"><input checked="" data-setting="solar.pieCharts" type="checkbox"/> Pie charts</label>
+<label class="setting-check"><input checked="" data-setting="solar.validate" type="checkbox"/> Validate uploaded data</label>
+<label class="setting-check"><input checked="" data-setting="solar.updateDuplicates" type="checkbox"/> Update matching records on re-upload</label>
+</div></section>
+<section class="settings-panel" data-settings-panel="dg"><h3>DG &amp; Power Failure Settings</h3><div class="settings-grid">
+<label>DG Names<input data-setting="dg.names" type="text" value="DG1, DG2"/></label>
+<label>Shift Names<input data-setting="dg.shifts" placeholder="Enter shift names" type="text"/></label>
+<label>Excel Sheet / Column Mapping<textarea data-setting="dg.mapping" placeholder="Configure workbook sheet and column names" rows="3"></textarea></label>
+<label>Duration Calculation<select data-setting="dg.duration"><option>Automatic with manual correction</option><option>Manual entry</option></select></label>
+<label class="setting-check"><input checked="" data-setting="dg.validate" type="checkbox"/> Apply all seven upload validations</label>
+<label class="setting-check"><input checked="" data-setting="dg.charts" type="checkbox"/> Enable DG and failure charts</label>
+<label class="setting-check"><input checked="" data-setting="dg.updateDuplicates" type="checkbox"/> Update matching records on re-upload</label>
+<label>Report / Download Columns<input data-setting="dg.reportColumns" placeholder="Choose report columns" type="text"/></label>
+</div></section>
+<section class="settings-panel" data-settings-panel="analysis"><h3>Combined Analysis Settings</h3><div class="settings-grid">
+<label>Source Grouping<input data-setting="analysis.grouping" type="text" value="Main Meter, Check Meter, Solar, DG"/></label>
+<label>Difference Formula<input data-setting="analysis.differenceFormula" placeholder="Configure energy difference formula" type="text"/></label>
+<label>Table Columns / Order<input data-setting="analysis.tableColumns" type="text" value="Date, Main Meter, Check Meter, Gyan Shankar, Candy, LRPC, DG1, DG2, Power Failure, DG Running"/></label>
+<label>Default Filters<select data-setting="analysis.filters"><option>All Available Data</option><option>Year</option><option>Month</option><option>Date Range</option></select></label>
+<label class="setting-check"><input checked="" data-setting="analysis.showCards" type="checkbox"/> Show analysis cards</label>
+<label class="setting-check"><input checked="" data-setting="analysis.showCharts" type="checkbox"/> Show comparison charts</label>
+<label class="setting-check"><input checked="" data-setting="analysis.showPie" type="checkbox"/> Show pie charts</label>
+<label>Report Download Formats<input data-setting="analysis.downloads" type="text" value="Excel, CSV, PDF"/></label>
+</div></section>
+<section class="settings-panel" data-settings-panel="data"><h3>Data Management Settings</h3><div class="settings-grid">
+<label>Import / Error History<input data-setting="data.history" type="text" value="Keep import and validation history"/></label>
+<label>Data Status<select data-setting="data.status"><option>Show status</option><option>Hide status</option></select></label>
+<label class="setting-check"><input checked="" data-setting="data.backup" type="checkbox"/> Enable backup options</label>
+<label class="setting-check"><input checked="" data-setting="data.restore" type="checkbox"/> Enable restore options</label>
+<label class="setting-check"><input checked="" data-setting="data.delete" type="checkbox"/> Enable delete / clear controls</label>
+<label class="setting-check"><input checked="" data-setting="data.export" type="checkbox"/> Enable data export</label>
+</div><p class="small-note">Data backup, restore, deletion and history actions will be connected to the database layer. No login, account, role or password controls are used on this website.</p></section>
+<div class="settings-footer"><button class="add-btn" id="saveSettings" type="button">Save Settings</button><button class="filter-btn" id="resetSettings" type="button">Reset Settings</button><span id="settingsStatus" role="status"></span></div>
+</div>
+</div>
+</section>
+</main><script src="https://cdn.jsdelivr.net/npm/chart.js"></script><script src="script.js"></script></body></html>

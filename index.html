@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Electrical &amp; Power MIS — Dashboard</title><link href="style.css" rel="stylesheet"/></head><body data-page="dashboard"><aside class="sidebar">
+<div class="menu-title">MIS MENU</div>
+<a class="menu-item" data-nav="dashboard" href="index.html">🏠 Dashboard</a>
+<a class="menu-item" data-nav="main-meter" href="main-meter.html">⚡ Main Meter</a>
+<a class="menu-item" data-nav="solar" href="solar.html">☀️ Solar</a>
+<a class="menu-item" data-nav="dg-power-failure" href="dg-power-failure.html">🔌 DG &amp; Power Failure</a>
+<a class="menu-item" data-nav="settings" href="settings.html">⚙️ Settings</a>
+</aside><main class="main-content"><section id="dashboardPage">
+<!-- PAGE TITLE -->
+<div class="page-title">
+<div>
+<h2>
+                    Dashboard
+                </h2>
+<p>
+                    Electrical &amp; Power MIS Overview
+                </p>
+</div>
+<button class="add-btn" onclick="openMeterForm()">
+                + Add New Reading
+            </button>
+</div>
+<!-- KPI CARDS -->
+<section class="cards">
+<div class="card">
+<div class="card-icon">
+                    ⚡
+                </div>
+<div>
+<p>
+                        MSEB Consumption
+                    </p>
+<h3 id="msebConsumption">
+                        --
+                    </h3>
+<span>
+                        kWh
+                    </span>
+</div>
+</div>
+<div class="card">
+<div class="card-icon">
+                    ☀️
+                </div>
+<div>
+<p>
+                        Solar Generation
+                    </p>
+<h3>
+                        --
+                    </h3>
+<span>
+                        kWh
+                    </span>
+</div>
+</div>
+<div class="card">
+<div class="card-icon">
+                    🔌
+                </div>
+<div>
+<p>
+                        Power Failure
+                    </p>
+<h3>
+                        --
+                    </h3>
+<span>
+                        Hours
+                    </span>
+</div>
+</div>
+<div class="card">
+<div class="card-icon">
+                    🛢️
+                </div>
+<div>
+<p>
+                        DG Running
+                    </p>
+<h3>
+                        --
+                    </h3>
+<span>
+                        Hours
+                    </span>
+</div>
+</div>
+</section>
+<!-- SECOND ROW -->
+<section class="cards second-row">
+<div class="small-card">
+<p>
+                    Power Factor
+                </p>
+<h3 id="dashboardPF">
+                    --
+                </h3>
+</div>
+<div class="small-card">
+<p>
+                    KVA Maximum Demand
+                </p>
+<h3 id="dashboardKvaMD">
+                    --
+                </h3>
+</div>
+<div class="small-card">
+<p>
+                    Current Month
+                </p>
+<h3 id="currentMonth">
+                    --
+                </h3>
+</div>
+<div class="small-card">
+<p>
+                    Data Records
+                </p>
+<h3 id="dataRecords">
+                    0
+                </h3>
+</div>
+</section>
+<!-- GRAPH AREA -->
+<section class="dashboard-grid">
+<div class="panel large-panel">
+<div class="panel-header">
+<h3>
+                        Power Consumption Trend
+                    </h3>
+<select id="yearSelect">
+<option value="2026">
+                            2026
+                        </option>
+<option value="2025">
+                            2025
+                        </option>
+<option value="2024">
+                            2024
+                        </option>
+<option value="2023">
+                            2023
+                        </option>
+<option value="2022">
+                            2022
+                        </option>
+</select>
+</div>
+<div class="chart-container">
+<canvas id="powerConsumptionChart"></canvas>
+</div>
+</div>
+<div class="panel">
+<div class="panel-header">
+<h3>
+                        Solar vs MSEB
+                    </h3>
+</div>
+<div class="pie-chart-container">
+<canvas id="solarMsebChart"></canvas>
+</div>
+</div>
+</section>
+<!-- RECENT DATA -->
+<section class="panel recent-panel">
+<div class="panel-header">
+<div>
+<h3>
+                        Recent MIS Data
+                    </h3>
+<p>
+                        Latest entered readings
+                    </p>
+</div>
+<button class="view-btn" onclick="showMainMeter()">
+                    View All
+                </button>
+</div>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>
+                                Date
+                            </th>
+<th>
+                                Module
+                            </th>
+<th>
+                                Reading
+                            </th>
+<th>
+                                Consumption
+                            </th>
+<th>
+                                Status
+                            </th>
+</tr>
+</thead>
+<tbody id="recentDataBody">
+</tbody>
+</table>
+</div>
+</section>
+<section class="dashboard-grid dashboard-analysis-grid">
+<div class="panel large-panel">
+<div class="panel-header"><div><h3>Main Meter vs Check Meter</h3><p>Monthly consumption comparison for the selected year</p></div>
+<label class="inline-filter">Year <select id="mainCheckYearSelect"><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option></select></label>
+</div><div class="chart-container"><canvas id="mainCheckComparisonChart"></canvas></div>
+</div>
+<div class="panel">
+<div class="panel-header"><div><h3>Month-wise Consumption Distribution</h3><p>January–December for the selected year</p></div></div>
+<div class="pie-chart-container"><canvas id="monthlyConsumptionPie"></canvas></div>
+</div>
+</section>
+</section></main><script src="https://cdn.jsdelivr.net/npm/chart.js"></script><script src="script.js"></script></body></html>

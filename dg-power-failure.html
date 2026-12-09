@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Electrical &amp; Power MIS — DG &amp; Power Failure</title><link href="style.css" rel="stylesheet"/></head><body data-page="dg-power-failure"><aside class="sidebar">
+<div class="menu-title">MIS MENU</div>
+<a class="menu-item" data-nav="dashboard" href="index.html">🏠 Dashboard</a>
+<a class="menu-item" data-nav="main-meter" href="main-meter.html">⚡ Main Meter</a>
+<a class="menu-item" data-nav="solar" href="solar.html">☀️ Solar</a>
+<a class="menu-item" data-nav="dg-power-failure" href="dg-power-failure.html">🔌 DG &amp; Power Failure</a>
+<a class="menu-item" data-nav="settings" href="settings.html">⚙️ Settings</a>
+</aside><main class="main-content">
+<section class="app-page" id="dgPowerFailurePage">
+<div class="page-title"><div><h2>🔌 DG &amp; Power Failure</h2><p>DG generation, running hours and power-failure monitoring</p></div></div>
+<div class="panel dg-filter-panel">
+<div class="panel-header"><div><h3>Common Filters</h3><p>All Available Data is selected by default</p></div></div>
+<div class="dg-filter-grid">
+<label>Filter Mode<select id="dgFilterMode"><option value="all">All Available Data</option><option value="year">Year</option><option value="month">Month</option><option value="range">Date Range</option></select></label>
+<label>Year<input id="dgFilterYear" max="2100" min="2000" placeholder="Select year" type="number"/></label>
+<label>Month<select id="dgFilterMonth"><option value="">Select month</option><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option></select></label>
+<label>From Date<input id="dgFilterFrom" type="date"/></label><label>To Date<input id="dgFilterTo" type="date"/></label>
+<div class="filter-actions"><button class="filter-btn" id="applyDgFilters" type="button">Apply Filter</button><button class="filter-btn" id="clearDgFilters" type="button">Clear</button></div>
+</div>
+</div>
+<section class="cards dg-kpi-grid">
+<div class="card"><div class="card-icon">⚡</div><div><p>DG1 Generation</p><h3 id="dg1Generation">0.00</h3><span>kWh</span></div></div>
+<div class="card"><div class="card-icon">⚡</div><div><p>DG2 Generation</p><h3 id="dg2Generation">0.00</h3><span>kWh</span></div></div>
+<div class="card"><div class="card-icon">🔋</div><div><p>Total DG Generation</p><h3 id="totalDgGeneration">0.00</h3><span>kWh</span></div></div>
+<div class="card"><div class="card-icon">⏱️</div><div><p>DG Running Hours</p><h3 id="dgRunningHours">0.00</h3><span>Hours</span></div></div>
+<div class="card"><div class="card-icon">🚨</div><div><p>Power Failure Hours</p><h3 id="powerFailureHours">0.00</h3><span>Hours</span></div></div>
+<div class="card"><div class="card-icon">📋</div><div><p>Power Failure Events</p><h3 id="powerFailureEvents">0</h3><span>Events</span></div></div>
+</section>
+<section class="dashboard-grid dg-chart-grid">
+<div class="panel"><div class="panel-header"><h3>DG1 vs DG2 Generation</h3></div><div class="chart-container"><canvas id="dgGenerationChart"></canvas></div></div>
+<div class="panel"><div class="panel-header"><h3>DG Running Hours</h3></div><div class="chart-container"><canvas id="dgRunningChart"></canvas></div></div>
+<div class="panel"><div class="panel-header"><h3>Power Failure Duration</h3></div><div class="chart-container"><canvas id="powerFailureDurationChart"></canvas></div></div>
+<div class="panel"><div class="panel-header"><h3>Power Failure Reasons</h3></div><div class="pie-chart-container"><canvas id="failureReasonChart"></canvas></div></div>
+<div class="panel"><div class="panel-header"><h3>DG Contribution</h3></div><div class="pie-chart-container"><canvas id="dgContributionChart"></canvas></div></div>
+</section>
+<div class="panel dg-entry-panel">
+<div class="panel-header"><div><h3>Add DG / Power Failure Record</h3><p>Duration is calculated automatically and can be corrected manually before saving</p></div></div>
+<form id="dgRecordForm" class="dg-entry-grid">
+<label>Date<input type="date" id="dgRecordDate" required></label>
+<label>Record Type<select id="dgRecordType"><option value="DG">DG Running</option><option value="Power Failure">Power Failure</option></select></label>
+<label>DG Name<select id="dgRecordName"><option>DG1</option><option>DG2</option><option>Not Applicable</option></select></label>
+<label>Shift<input type="text" id="dgRecordShift" placeholder="Enter shift"></label>
+<label>Start Time<input type="time" id="dgStartTime" required></label>
+<label>End Time<input type="time" id="dgEndTime" required></label>
+<label>Duration (hours)<input type="number" id="dgDuration" min="0" step="0.01" required></label>
+<label>Generation (kWh)<input type="number" id="dgGeneration" min="0" step="0.01" value="0"></label>
+<label class="dg-reason-field">Failure Reason<input type="text" id="dgFailureReason" placeholder="Enter reason (if applicable)"></label>
+<div class="form-buttons"><button type="submit" class="add-btn">Save Record</button><button type="reset" class="filter-btn">Clear Form</button></div>
+</form>
+<p class="small-note">If the end time is earlier than the start time, duration calculation treats it as a midnight crossover. The duration field remains editable for manual correction.</p>
+</div>
+<div class="panel dg-upload-panel">
+<div class="panel-header"><div><h3>Excel Upload</h3><p>Upload DG and Power Failure data separately or use one combined workbook</p></div></div>
+<div class="dg-upload-grid">
+<label>DG1 Excel File<input accept=".xlsx,.xls" id="dg1ExcelFile" type="file"/></label>
+<label>DG2 Excel File<input accept=".xlsx,.xls" id="dg2ExcelFile" type="file"/></label>
+<label>Power Failure Excel File<input accept=".xlsx,.xls" id="powerFailureExcelFile" type="file"/></label>
+<label>Combined Excel File<input accept=".xlsx,.xls" id="dgCombinedExcelFile" type="file"/></label>
+</div>
+<div class="form-buttons"><button class="add-btn" id="validateDgFiles" type="button">Validate &amp; Preview Errors</button><button class="filter-btn" disabled="" id="importValidDgRows" type="button">Import Valid Rows</button></div>
+<div class="status-note" id="dgUploadStatus" role="status">Upload processing will report validation errors before import. Only valid rows are eligible for import.</div>
+<div aria-live="polite" class="table-container" id="dgValidationReport"></div>
+<p class="small-note">Validation checks: date format, missing dates, duplicates, empty/invalid readings or times, sheet/column names, shift values, and duration. Re-upload should update matching records and insert new records; deletion controls are provided by date, month, year, or individual record.</p>
+</div>
+<div class="panel">
+<div class="panel-header"><div><h3>DG &amp; Power Failure Records</h3><p>Search, sort and page through the filtered records</p></div>
+<div class="export-actions"><button class="filter-btn" data-export="excel" type="button">Excel</button><button class="filter-btn" data-export="csv" type="button">CSV</button><button class="filter-btn" data-export="pdf" type="button">PDF</button></div>
+</div>
+<div class="table-tools"><input id="dgTableSearch" placeholder="Search records..." type="search"/><select id="dgTablePageSize"><option value="10">10 rows</option><option value="25">25 rows</option><option value="50">50 rows</option></select></div>
+<div class="table-container"><table id="dgRecordsTable"><thead><tr><th>Date</th><th>DG</th><th>Shift</th><th>Start</th><th>End</th><th>Duration</th><th>Generation (kWh)</th><th>Failure Reason</th><th>Action</th></tr></thead><tbody id="dgRecordsBody"><tr><td class="no-data" colspan="9">No DG or power-failure records loaded yet.</td></tr></tbody></table></div>
+<div class="table-footer"><span id="dgTableInfo">0 records</span><div><button class="filter-btn" id="dgPrevPage" type="button">Previous</button><button class="filter-btn" id="dgNextPage" type="button">Next</button></div></div>
+<div class="delete-tools"><label>Delete period<select id="dgDeletePeriod"><option value="month">Selected Month</option><option value="year">Selected Year</option></select></label><button class="danger-btn" id="deleteDgPeriod" type="button">Delete Selected Period</button></div>
+</div>
+</section>
+</main><script src="https://cdn.jsdelivr.net/npm/chart.js"></script><script src="script.js"></script></body></html>

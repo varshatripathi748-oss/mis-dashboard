@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Electrical &amp; Power MIS — Main Meter</title><link href="style.css" rel="stylesheet"/></head><body data-page="main-meter"><aside class="sidebar">
+<div class="menu-title">MIS MENU</div>
+<a class="menu-item" data-nav="dashboard" href="index.html">🏠 Dashboard</a>
+<a class="menu-item" data-nav="main-meter" href="main-meter.html">⚡ Main Meter</a>
+<a class="menu-item" data-nav="solar" href="solar.html">☀️ Solar</a>
+<a class="menu-item" data-nav="dg-power-failure" href="dg-power-failure.html">🔌 DG &amp; Power Failure</a>
+<a class="menu-item" data-nav="settings" href="settings.html">⚙️ Settings</a>
+</aside><main class="main-content"><section class="main-meter-page" id="mainMeterPage">
+<div class="page-title">
+<div>
+<h2>
+                    ⚡ Main Meter &amp; Check Meter
+                </h2>
+<p>
+                    Daily electrical meter readings
+                </p>
+</div>
+<button class="add-btn" onclick="openMeterForm()">
+                + Add New Reading
+            </button>
+</div>
+<!-- SEARCH -->
+<div class="filter-panel">
+<input id="meterSearch" placeholder="Search by date or meter..." type="text"/>
+<button class="filter-btn" onclick="showAllMeterData()">
+                Show All
+            </button>
+</div>
+<!-- DATA TABLE -->
+<div class="panel">
+<div class="panel-header">
+<div>
+<h3>
+                        Main Meter &amp; Check Meter Readings
+                    </h3>
+<p>
+                        Saved electrical meter data
+                    </p>
+</div>
+</div>
+<div class="table-container">
+<table id="meterDataTable">
+<thead>
+<tr>
+<th>Date</th>
+<th>Time</th>
+<th>Meter</th>
+<th>KWH Reading</th>
+<th>KVAH Reading</th>
+<th>KVA MD</th>
+<th>Actual KWH</th>
+<th>Actual KVAH</th>
+<th>Power Factor</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="meterTableBody">
+</tbody>
+</table>
+</div>
+</div>
+</section><section class="meter-form-section" id="meterFormSection">
+<div class="form-header">
+<div>
+<h2>
+                    ⚡ Add Meter Reading
+                </h2>
+<p>
+                    Enter Main Meter or Check Meter readings
+                </p>
+</div>
+<button class="close-btn" onclick="closeMeterForm()" type="button">
+                ✕
+            </button>
+</div>
+<form id="meterForm">
+<!-- DATE & TIME -->
+<div class="form-row">
+<div class="form-group">
+<label for="readingDate">
+                        Reading Date
+                    </label>
+<input id="readingDate" required="" type="date"/>
+</div>
+<div class="form-group">
+<label for="readingTime">
+                        Reading Time
+                    </label>
+<input id="readingTime" required="" type="time"/>
+</div>
+</div>
+<!-- METER -->
+<div class="form-row">
+<div class="form-group">
+<label for="meterName">
+                        Meter Name
+                    </label>
+<select id="meterName" required="">
+<option value="">
+                            Select Meter
+                        </option>
+<option value="Main Meter">
+                            Main Meter
+                        </option>
+<option value="Check Meter">
+                            Check Meter
+                        </option>
+</select>
+</div>
+<div class="form-group">
+<label>
+                        Reading Type
+                    </label>
+<input readonly="" type="text" value="Electrical Meter Reading"/>
+</div>
+</div>
+<!-- METER READINGS -->
+<h3 class="form-section-title">
+                Meter Reading
+            </h3>
+<div class="form-row">
+<div class="form-group">
+<label for="kwhReading">
+                        KWH Reading
+                    </label>
+<input id="kwhReading" placeholder="Enter KWH reading" required="" step="0.001" type="number"/>
+</div>
+<div class="form-group">
+<label for="kvahReading">
+                        KVAH Reading
+                    </label>
+<input id="kvahReading" placeholder="Enter KVAH reading" required="" step="0.001" type="number"/>
+</div>
+</div>
+<!-- KVA MD -->
+<div class="form-row">
+<div class="form-group">
+<label for="kvaMD">
+                        KVA Maximum Demand (KVA MD)
+                    </label>
+<input id="kvaMD" placeholder="Enter KVA MD" required="" step="0.001" type="number"/>
+</div>
+</div>
+<!-- CALCULATED VALUES -->
+<h3 class="form-section-title">
+                Calculated Consumption
+            </h3>
+<div class="calculation-box">
+<div class="calculation-card">
+<span>
+                        Previous KWH
+                    </span>
+<strong id="previousKwh">
+                        --
+                    </strong>
+</div>
+<div class="calculation-card">
+<span>
+                        Actual KWH Consumption
+                    </span>
+<strong id="actualKwh">
+                        --
+                    </strong>
+</div>
+<div class="calculation-card">
+<span>
+                        Actual KVAH Consumption
+                    </span>
+<strong id="actualKvah">
+                        --
+                    </strong>
+</div>
+<div class="calculation-card">
+<span>
+                        Power Factor
+                    </span>
+<strong id="powerFactor">
+                        --
+                    </strong>
+</div>
+</div>
+<!-- BUTTONS -->
+<div class="form-buttons">
+<button class="cancel-btn" onclick="closeMeterForm()" type="button">
+                    Cancel
+                </button>
+<button class="save-btn" type="submit">
+                    💾 Save Reading
+                </button>
+</div>
+</form>
+</section></main><script src="https://cdn.jsdelivr.net/npm/chart.js"></script><script src="script.js"></script></body></html>
